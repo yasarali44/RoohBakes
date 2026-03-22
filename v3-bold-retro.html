@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rooh Bakes — Bold Retro</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{
+  --bg:#f5ede0;
+  --burg:#2e0a14;
+  --rose:#b8506a;
+  --rose2:#d4708a;
+  --mustard:#d4a843;
+  --sage:#5a7a52;
+  --cream:#faf5ee;
+  --ink:rgba(46,10,20,0.75);
+}
+body{background:var(--bg);color:var(--burg);font-family:"DM Mono",monospace;font-weight:300;overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:1.4rem 4rem;background:var(--burg);border-bottom:3px solid var(--rose)}
+.nl{display:flex;align-items:center;gap:1rem;text-decoration:none}
+.nl img{height:40px;width:40px;border-radius:50%;object-fit:cover;border:2px solid var(--rose)}
+.nl-name{font-family:"Syne",sans-serif;font-size:1rem;font-weight:700;color:var(--bg);letter-spacing:0.05em}
+.nlinks{display:flex;gap:0;list-style:none}
+.nlinks a{color:rgba(245,237,224,0.5);text-decoration:none;font-size:0.62rem;letter-spacing:0.15em;text-transform:uppercase;padding:0.5rem 1.2rem;transition:all 0.2s;border-left:1px solid rgba(245,237,224,0.08)}
+.nlinks a:hover{color:var(--mustard)}
+.ncta{background:var(--rose);color:var(--bg);padding:0.6rem 1.4rem;font-family:"Syne",sans-serif;font-size:0.65rem;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;text-decoration:none;transition:all 0.2s;border:none}
+.ncta:hover{background:var(--rose2)}
+
+/* HERO */
+.hero{min-height:100vh;background:var(--burg);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:8rem 4rem 5rem}
+/* retro dot pattern */
+.hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,rgba(184,80,106,0.15) 1px,transparent 1px);background-size:32px 32px;z-index:0}
+.hero-inner{position:relative;z-index:1;display:grid;grid-template-columns:1fr 420px;gap:4rem;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:0.8rem;background:var(--rose);color:var(--bg);padding:0.5rem 1.2rem;font-family:"Syne",sans-serif;font-size:0.65rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:2rem;border-radius:99px;opacity:0;animation:pop 0.6s 0.2s forwards}
+.hero-badge::before{content:"★";color:var(--mustard)}
+.hero-h1{font-family:"Syne",sans-serif;font-size:clamp(4rem,9vw,9rem);font-weight:800;line-height:0.95;letter-spacing:-0.04em;color:var(--bg);margin-bottom:1.5rem;opacity:0;animation:slideIn 0.8s 0.3s forwards}
+.hero-h1 .outlined{color:transparent;-webkit-text-stroke:2px var(--rose);display:block}
+.hero-h1 .filled{color:var(--mustard);display:block}
+.hero-sub{font-size:0.82rem;line-height:1.8;color:rgba(245,237,224,0.5);max-width:420px;margin-bottom:2.5rem;opacity:0;animation:slideIn 0.8s 0.5s forwards}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:slideIn 0.8s 0.65s forwards}
+.btn-r{display:inline-block;background:var(--rose);color:var(--bg);padding:1rem 2.2rem;font-family:"Syne",sans-serif;font-size:0.72rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;transition:all 0.2s;border:2px solid var(--rose)}
+.btn-r:hover{background:transparent;color:var(--rose)}
+.btn-r2{display:inline-block;background:transparent;color:var(--mustard);padding:1rem 2.2rem;font-family:"Syne",sans-serif;font-size:0.72rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;transition:all 0.2s;border:2px solid var(--mustard)}
+.btn-r2:hover{background:var(--mustard);color:var(--burg)}
+.hero-right{position:relative;opacity:0;animation:pop 1s 0.5s forwards}
+.hero-big-circle{width:380px;height:380px;border-radius:50%;background:rgba(245,237,224,0.04);border:2px solid rgba(184,80,106,0.2);display:flex;align-items:center;justify-content:center;position:relative}
+.hero-big-circle::before{content:"";position:absolute;inset:20px;border-radius:50%;border:1px dashed rgba(184,80,106,0.15)}
+.hero-cookie-emoji{font-size:8rem;z-index:1}
+.hero-rotating-text{position:absolute;inset:-20px;animation:spin 20s linear infinite}
+.hero-rotating-text svg{width:100%;height:100%}
+.hero-center-logo{position:absolute;bottom:30px;right:30px;width:70px;height:70px;border-radius:50%;overflow:hidden;border:3px solid var(--rose)}
+.hero-center-logo img{width:100%;height:100%;object-fit:cover}
+
+/* ZIGZAG DIVIDER */
+.zz{height:40px;background:var(--burg);position:relative;overflow:hidden}
+.zz::after{content:"";position:absolute;bottom:0;left:0;right:0;height:40px;background:var(--bg);clip-path:polygon(0 100%,5% 0,10% 100%,15% 0,20% 100%,25% 0,30% 100%,35% 0,40% 100%,45% 0,50% 100%,55% 0,60% 100%,65% 0,70% 100%,75% 0,80% 100%,85% 0,90% 100%,95% 0,100% 100%)}
+
+/* TICKER */
+.tkr{background:var(--rose);padding:0.9rem 0;overflow:hidden;display:flex}
+.tkr-t{display:flex;animation:tk 18s linear infinite;white-space:nowrap}
+.tkr-i{font-family:"Syne",sans-serif;font-size:0.7rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--bg);padding:0 2rem}
+.tkr-s{color:rgba(245,237,224,0.5)}
+@keyframes tk{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* MENU */
+.menu{padding:7rem 4rem;background:var(--bg)}
+.menu-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:4rem;border-bottom:3px solid var(--burg);padding-bottom:2rem}
+.menu-h{font-family:"Syne",sans-serif;font-size:clamp(3rem,7vw,7rem);font-weight:800;line-height:0.9;letter-spacing:-0.04em;color:var(--burg)}
+.menu-h span{color:var(--rose);display:block}
+.menu-note{text-align:right;max-width:240px}
+.menu-note p{font-size:0.72rem;line-height:1.8;color:var(--ink)}
+.menu-note strong{color:var(--rose);font-weight:400}
+.menu-items{display:flex;flex-direction:column;gap:0}
+.mi{display:grid;grid-template-columns:80px 1fr auto;align-items:center;gap:2rem;padding:1.8rem 2rem;border:2px solid var(--burg);margin-bottom:-2px;position:relative;transition:all 0.25s;cursor:default;background:var(--bg)}
+.mi:hover{background:var(--burg);z-index:1}
+.mi:hover .mi-name{color:var(--bg)}
+.mi:hover .mi-desc{color:rgba(245,237,224,0.5)}
+.mi:hover .mi-icon{filter:none}
+.mi:hover .mi-price{color:var(--mustard)}
+.mi-num{font-family:"Syne",sans-serif;font-size:0.65rem;font-weight:700;color:var(--rose);letter-spacing:0.1em}
+.mi-icon{font-size:2rem;transition:filter 0.25s}
+.mi-center{}
+.mi-name{font-family:"Syne",sans-serif;font-size:1.1rem;font-weight:700;color:var(--burg);letter-spacing:-0.01em;margin-bottom:0.2rem;transition:color 0.25s}
+.mi-desc{font-size:0.72rem;line-height:1.5;color:var(--ink);transition:color 0.25s}
+.mi-price{font-family:"Fraunces",serif;font-style:italic;font-size:1.4rem;color:var(--rose);white-space:nowrap;flex-shrink:0;transition:color 0.25s}
+.menu-custom{margin-top:3rem;background:var(--mustard);padding:2.5rem 3rem;display:flex;justify-content:space-between;align-items:center;border:2px solid var(--burg)}
+.mc-text{font-family:"Syne",sans-serif;font-size:1.5rem;font-weight:700;color:var(--burg);letter-spacing:-0.02em}
+.mc-sub{font-size:0.72rem;color:rgba(46,10,20,0.6);margin-top:0.3rem}
+.btn-dark{background:var(--burg);color:var(--bg);padding:0.85rem 2rem;font-family:"Syne",sans-serif;font-size:0.68rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;text-decoration:none;border:2px solid var(--burg);transition:all 0.25s}
+.btn-dark:hover{background:transparent;color:var(--burg)}
+
+/* ABOUT */
+.about{background:var(--burg);padding:7rem 4rem;position:relative;overflow:hidden}
+.about::before{content:"ROOH";position:absolute;right:-2rem;top:50%;transform:translateY(-50%);font-family:"Syne",sans-serif;font-size:clamp(8rem,18vw,18rem);font-weight:800;color:transparent;-webkit-text-stroke:2px rgba(184,80,106,0.1);line-height:1;pointer-events:none;letter-spacing:-0.05em}
+.about-inner{display:grid;grid-template-columns:1fr 1fr;gap:8rem;align-items:center;position:relative;z-index:1}
+.ab-left{}
+.ab-tag{display:inline-block;border:2px solid var(--rose);color:var(--rose);padding:0.4rem 1rem;font-family:"Syne",sans-serif;font-size:0.62rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:2rem}
+.ab-title{font-family:"Syne",sans-serif;font-size:clamp(2.5rem,5vw,5rem);font-weight:800;line-height:0.95;letter-spacing:-0.04em;color:var(--bg);margin-bottom:2rem}
+.ab-title em{font-family:"Fraunces",serif;font-style:italic;font-weight:300;color:var(--rose2)}
+.ab-text{font-size:0.82rem;line-height:1.9;color:rgba(245,237,224,0.5);margin-bottom:1.5rem}
+.ab-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:3rem}
+.ab-stat{background:rgba(245,237,224,0.04);border:1px solid rgba(184,80,106,0.15);padding:1.5rem 1rem;text-align:center}
+.ab-stat-n{font-family:"Syne",sans-serif;font-size:2rem;font-weight:800;color:var(--mustard);display:block}
+.ab-stat-l{font-size:0.58rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(245,237,224,0.35);margin-top:0.3rem;display:block}
+.ab-right{display:flex;flex-direction:column;gap:1rem}
+.ab-card{background:rgba(245,237,224,0.04);border:2px solid rgba(184,80,106,0.1);padding:2rem;}
+.ab-card.accent{background:var(--rose);border-color:var(--rose)}
+.ab-card-icon{font-size:2.5rem;margin-bottom:1rem;display:block}
+.ab-card-text{font-family:"Fraunces",serif;font-style:italic;font-size:1.05rem;line-height:1.55;color:rgba(245,237,224,0.6)}
+.ab-card.accent .ab-card-text{color:var(--bg)}
+
+/* ORDER */
+.order{padding:7rem 4rem;background:var(--cream);display:grid;grid-template-columns:1fr 1fr;gap:6rem}
+.ord-tag{display:inline-block;background:var(--rose);color:var(--bg);padding:0.4rem 1rem;font-family:"Syne",sans-serif;font-size:0.62rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1.5rem}
+.ord-title{font-family:"Syne",sans-serif;font-size:clamp(2rem,4vw,3.5rem);font-weight:800;line-height:0.95;letter-spacing:-0.03em;color:var(--burg);margin-bottom:1.5rem}
+.ord-title em{font-family:"Fraunces",serif;font-style:italic;font-weight:300;color:var(--rose)}
+.ord-body{font-size:0.82rem;line-height:1.9;color:var(--ink);margin-bottom:2rem}
+.ord-rules{display:flex;flex-direction:column;gap:0}
+.ord-rule{font-size:0.75rem;color:var(--ink);display:flex;gap:1rem;padding:0.9rem 0;border-bottom:1px solid rgba(46,10,20,0.1)}
+.ord-rule:last-child{border-bottom:none}
+.ord-rule .dot{color:var(--rose);font-weight:700;flex-shrink:0}
+form.retro{display:flex;flex-direction:column;gap:1rem}
+.rl{font-family:"Syne",sans-serif;font-size:0.6rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--burg);display:block;margin-bottom:0.4rem}
+.ri,.rs,.rta{width:100%;background:var(--bg);border:2px solid var(--burg);padding:0.9rem 1rem;font-family:"DM Mono",monospace;font-size:0.8rem;font-weight:300;color:var(--burg);outline:none;border-radius:0;-webkit-appearance:none;transition:border-color 0.2s}
+.ri:focus,.rs:focus,.rta:focus{border-color:var(--rose)}
+.ri::placeholder,.rta::placeholder{color:rgba(46,10,20,0.3)}
+.rs option{background:var(--bg)}
+.rta{resize:vertical;min-height:100px}
+.rr{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.rsub{width:100%;background:var(--rose);color:var(--bg);border:2px solid var(--rose);padding:1rem;font-family:"Syne",sans-serif;font-size:0.68rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;cursor:pointer;transition:all 0.2s;margin-top:0.5rem}
+.rsub:hover{background:transparent;color:var(--rose)}
+
+/* FOOTER */
+footer{background:var(--burg);padding:0;border-top:4px solid var(--rose)}
+.footer-inner{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:2.5rem 4rem}
+.fl{font-size:0.6rem;letter-spacing:0.12em;color:rgba(245,237,224,0.25)}
+.fc{display:flex;align-items:center;gap:1rem;justify-content:center}
+.fc img{height:44px;width:44px;border-radius:50%;object-fit:cover;border:2px solid var(--rose)}
+.fc-name{font-family:"Syne",sans-serif;font-size:1rem;font-weight:700;color:var(--bg)}
+.fr-links{display:flex;justify-content:flex-end;gap:2rem;list-style:none}
+.fr-links a{color:rgba(245,237,224,0.25);text-decoration:none;font-size:0.6rem;letter-spacing:0.15em;text-transform:uppercase;transition:color 0.2s}
+.fr-links a:hover{color:var(--rose2)}
+
+/* REVEAL */
+.r{opacity:0;transform:translateY(20px);transition:opacity 0.7s ease,transform 0.7s ease}
+.r.on{opacity:1;transform:none}
+.r2{opacity:0;transform:translateY(20px);transition:opacity 0.7s 0.15s ease,transform 0.7s 0.15s ease}
+.r2.on{opacity:1;transform:none}
+
+/* ANIMS */
+@keyframes fadeup{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(0.95)}to{opacity:1;transform:scale(1)}}
+@keyframes slideIn{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:none}}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+@media(max-width:900px){
+nav{padding:1rem 1.5rem}
+.nlinks{display:none}
+.hero{padding:5rem 1.5rem 3rem}
+.hero-inner{grid-template-columns:1fr}
+.hero-right{display:none}
+.menu{padding:4rem 1.5rem}
+.menu-top{flex-direction:column;align-items:flex-start;gap:1.5rem}
+.mi{grid-template-columns:auto 1fr;gap:1rem}
+.mi-num{display:none}
+.mi-price{display:none}
+.menu-custom{flex-direction:column;gap:1.5rem}
+.about{padding:4rem 1.5rem}
+.about-inner{grid-template-columns:1fr;gap:3rem}
+.order{grid-template-columns:1fr;padding:4rem 1.5rem;gap:3rem}
+.footer-inner{grid-template-columns:1fr;gap:1rem;text-align:center;padding:2rem 1.5rem}
+.fr-links{justify-content:center}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nl"><img src="data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADb/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCACcAKADASIAAhEBAxEB/8QAHAABAAMBAQEBAQAAAAAAAAAAAAQFBgEDAgcI/8QAOxAAAQQBAgQDBQUGBgMAAAAAAQACAxEEBSESMUFRBhNhIjJxgZEUFaGxwSU1QlJTczM0Q5LR8XLh8P/EABoBAAIDAQEAAAAAAAAAAAAAAAABAgMEBQb/xAAoEQACAgICAQQBBAMAAAAAAAAAAQIDBBESITEFE0FRIhQjMmFCUqH/2gAMAwEAAhEDEQA/AP5KREVpAIiIAIugEmgCSegU3G09zt5Twi+QS2WV1Tseoogjc0F7x4s7+UZHx2VtDBFEfYaAPx+q9et0PklyN1eB/uyrZpsp957R8N19fdh/rD/arJEts0LCpXwVv3Yf6w/2rzfp8wPslrvwVsiNsHhVP4KKSCaP343Ad6XktDXcrwmxIZd3Np3cbJ8jNZ6e/wDBlKilZOFLEC5oL2dwOSiqRgnCUHqSCIiCIREQAREQAXpBC+Z/C3l1J5BIInzSBjB8T2VzBA2GPgaBVb9Um9GnHx3a9vwfGJjRwtNEOceblI373tQXSbXFA7MIRgtJBERBMIiJgEREAEREhNbFX8OvdQ83CbIC+MBj+3QqYE33o0UeCFlUbI6kjPPa5ji1wII5griuc/GE7C5op7eR7+hVO4Fri0iiOYU09nEvolTLTOIiJlIXQCSANyeS4p2lwB7jK66Gw+KTLKq3ZNRRNwsdsDAKBfXtFe4B5kkpueZH0Te6Cgd6EVFKKCIQb23+aG7qktkgidU+R5J7Dfegib9qTe6CBhE3uuEodtzslsQ6G07bO3NXSt/DOJiZuRI3Ije4xNDgLpp/5Vn4siji0pjYomMaJmjYehUeXZqjjN1OzZlUXG3QG1d7XfmFMyjrdKBqmOC3zmj2h73qFPQ8NWRfSu6PBVbUrIuLM6i9cuLyZnM6dF5Kw4MouL0wNzQV7ixiLHazbZVOAzjy49uRv6K7qioyOjgQ8yCl6PHFNqcEMzONj3cJFkKIpuhfvnE/ufoVBnXq7mjRZug4bsSVuLARMBcftnmu6foWAyBomjbM6rkcXdevwU7VHOZpuS9pIcIiQexpYbFyZ8dkohkc3zWFr97u1Wm2dPIdVEl+JKZgtztVfBgtIhDuZN0O6u4dL0uCVsL4fMPIve6t/QLz8HiKLT8iZxo+ZR70OQ/Eq2yHCUNdCy99yB7Ta6UeqG2gopg4c9dsxmqwDG1KeICNrQ7bhuvxXzgYs2dkMx4R7T+Z7BaXVcKPOAbKGtyG7GUch226r58MYn2TJzInuY+aMtaS09N+SfLozfpH7y+meuHoemMBY9v2iRvvW/8ARRNV0fCJLMRj4pBzrdovlzPdXHkiORzonl8rAaYaHP8A6XcdjnM4pWgnYsJAv16/BRUmdD2K2uOjP+E2vZqWRC8cLmxbjsb3VzruI7MxY4muDAJQ5zz/AAt3teGMxrfFmbw1vjgu/wDK91zxc4jSA0EgOla00asbpfJXBKvHkn4R6w6LpfkNb5PGHN9/i3vvaympY4xM6XGDi5rDsT2Wu8OG9Dxib3aeZ9aWc8UV99TV/K38lOLeyjLhD2YySKxD36oisOYQtXjDohI0VwGvkVVK/nYJIXsIux+KoSKNHopROPnQ42cvsm6Q25nu7Nr/AO+itFW6N70vy/VWST8m3DX7KCneH2udrOLQNB9k9tlAFkgAblSJMPMhjbO+KSKMmg6yFF9m6G4tS14NtqwJ0vJFbmIrBD3W8rqyOy+hJIec0pBFEcZXyO1mkox0XZOQrmnotPD2dDiyPgydopSDxXXCRyWqkbUI+y2WvNlzCCfjZ7rAkWK6dl9xz5EYLYsiVja5BxUZR2yzHzPbjxaNnn5uPgwNmzBGcjpG0cz+iz2i6sINTllyXexkOJeR0N7fmqpxJcXvLnOP8R3K94sPKfA+aPHkMTW2XVQQooU8qc5qUV4NvFDG+X7QyTzWk8QLd1F1CaPBc7MnlYLOzG+870rp8Vj4pp4bEM8sQ6ta8gL4e5z38b3Oe7uTZSUOy2XqG49Ls0PheV+VrOZkvBt8e/Wt9lM8YNcNLB4XENmaTQ6brIj2RTHPYepDiuue9wIdJIQRyLzSbj2VRy17Tg15Nr4cBGi4rSCDw9fis74pBGtSkg0Wto/JVvmS3/iyAVQAeQAuOc5xtznONc3G0JaYrspTrUNHERFaZAqLKYI8h7ByB2V6qXUP85J8vyTRg9QX4J/2SNG96X5fqrJVWkOrJLbriH4q0F9a+RSfkswnupF94RLHZkjHRMcQziDiLIrt9fwVn4vP7KO/+q3n81VeDv3jL/ZP5hXXiKSKLTzJLEJeGRpa1x2vfmqX/I9FSk8V7MVuBxFrgL51snM0OvdbTR8uLU8E+bjxjhPC5gG3y7Kh1nTo8TVo4hfkTEFoPx3Fp8jHZi8YqcHtFSNyQNyB0Q2DVG+fJaXVsxuGRg6REPNDRxPjbZvt+anaZDk5Onlmqwte4uIHGPaIT5Dhh85cU+/+Gb8Pub97QNdEx4e7h9ocvgtdqu2l5TWgV5Ttj0+CzwwBgeJ8WNhcY3ODm3z67LSZsfnYssPEG8bHAk9B1UJPs24lbhXKLPz8USADZ7BDQNOsfJa/TptEw2DHhyYg8cyebioviiFuVPgRQUXSvc0OBvtup8/gxPE/DkpbZmQQTQN+nVddbeYcD0sVavPvKDSsh+Jj4cTxE7hkkf7zj9Fc48uHrOBxPjDhfC5p5sPxRthXixnuKl39GK+II+K6AS0uAsXS0WmaOxuVmh4bI6F3BE14sE1sUxMrWMGXgzsV0sN+0WsHs/QI5EY4r8yM2SAascXa13e+VfFbTObpmXpz8iQRuaASXbBw/VYs1Zo2L23vZNMhfR7LS3vYOypdQ3zJPiPyV0e52259lQ5DuKd7j/MVOJyPUJfgkdxX+XkMeaoHe+yvBfWgSAs8rrAm87Hbe7hsU5Ffp9mm4M0fg794y/2T+YVp4uH7JJ6iVv6qo8KSww5skk0zIx5fCOI1d/8ASt9ZztMmxmRSTtkZJIATG6y3nuqJfyPU0Sj+mcWyL4J/wso71xi/xXr4ngdk5On44PtPe4A9htupOA7S9NwCIslhYfaLgbJ+SpptYZJrsOXR8iPZt/S0tMlKcK6Ywky21CNmkaLJ9jaWyu4Wh/M2eZXn4SkkkwpvMe97hKRxONlS86bTMzTnNmyozE4DcOogqFoWdpcEEkMUohax+xlNF/r+CNMsjxjcmmtH3q37/wBLvnZVrlR+djSxXQe0gnt6ql1DJxJdZ06ZmXAWsLuIh3Lkp2ZqGG/EkEeZFxlh4QHdUaJRnBOb2ZTJ0vOx5jG+B765FosFT9AxZsfV8Z2TE+MSNcI+I8yKVlo+uQzwMjy3iKdo4S53J1dQo/irKZeJJjZEb5I3OcC119lLsyKmqC9yMiRrumYu+a7GnkP8YhcAf/ahYes4OBjuix8KYfxOL3iyfVWena3hZLAJZWQygAFsjq+h6rmc/RGgzZAxJDVgM3JPySL5qL/cqkkVekapkO1KV5gfMyYh7mN95tdVfx6nhPP+cjBHNsjuEj4gqk0fVMMZmTPkVC6Rw8v2dmtF7eissqPRs9vHPLjSOH8Qkp31CTWwx5yUOpJnxqcem6jG+Fk8JyaLmcBFkgdaWOF8itDkS6Ppsb3YBE2SWlrfaLuG/UrPXVkmz6KcTFmTTa+/6PPLeI8dzzvQ5EqiVjq8vuRfNw7KuVsTzObZys19BStOn8qaifZdsVFRSM0JuElJGiHT6oRsdtioWnZPmtETz7Y2B7qbzO9KvR3q7VZFSRyhQ2F8tl0eu4REFu9gUAAAOaDYAb7eqIjQC9lwAbbfVdRGgG3ZcoUuojQgOl7hOtoiNDFDoPr1Q7iiG16BERoDgv0pcleI43Pdsxouh19F09FValkCV/lt91p53zQkUZFyqhv5I00jpZXSO5k2vhEVhwW23thERAHWOcxwc00RyKuMPKZM32i1rxzCpl1pLTYNEJNbL6L5Uy2vBoeuxRQMTPaRwTbO/m7qcTvQIPwNqHg7NdsbVuLOoiILQiImAREQAStkQkDmaSFsIvmV7YhcjmtHe1V5ea6UFkYLW9e5TXZRdkQqXfk9dQzLBhhdsdnH9FXIiklo41tsrZcpBERMrCIiACIiAC98bKmgI4HWOx5LwRA4ycXtFrFqMb6EgLN+u4ClxvY8Wx7XD0IWfXQSDYNFR4m2GfNdSWzQoqJuTO3lK75m19/bMn+qfoEaL16hD5TLpDy2q+ypftmT/VP0C83zSv8AekcfS0aCXqEfhFzJkQxi3yN+F2VEm1KiRCzpVu/4VaiOJmszbJdLo+5JHyOt7iSvhEUjG232wiIgAiIgD//Z" alt="Rooh Bakes"><span class="nl-name">Rooh Bakes</span></a>
+  <ul class="nlinks"><li><a href="#menu">Menu</a></li><li><a href="#about">About</a></li><li><a href="#order">Order</a></li></ul>
+  <a href="#order" class="ncta">Order now</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">Handcrafted · Small Batch</div>
+      <h1 class="hero-h1">
+        <span class="outlined">Rooh</span>
+        <span class="filled">Bakes.</span>
+      </h1>
+      <p class="hero-sub">Real cookies. Real ingredients. Made by hand, with love, in small batches — for people who taste the difference.</p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn-r">See the menu</a>
+        <a href="#order" class="btn-r2">Place an order</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-big-circle">
+        <div class="hero-rotating-text">
+          <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+            <defs><path id="circle" d="M 200,200 m -150,0 a 150,150 0 1,1 300,0 a 150,150 0 1,1 -300,0"/></defs>
+            <text fill="rgba(184,80,106,0.4)" font-size="13" font-family="DM Mono,monospace" letter-spacing="4">
+              <textPath href="#circle">HANDCRAFTED · SMALL BATCH · MADE WITH LOVE · ROOH BAKES · </textPath>
+            </text>
+          </svg>
+        </div>
+        <span class="hero-cookie-emoji">🍪</span>
+        <div class="hero-center-logo"><img src="data:image/png;base64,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" alt="Rooh Bakes"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="zz"></div>
+
+<div class="tkr"><div class="tkr-t">
+  <span class="tkr-i">Rooh Bakes</span><span class="tkr-s"> ★ </span><span class="tkr-i">Dark Chocolate Sea Salt</span><span class="tkr-s"> ★ </span><span class="tkr-i">Brown Butter Vanilla</span><span class="tkr-s"> ★ </span><span class="tkr-i">Pistachio Cardamom</span><span class="tkr-s"> ★ </span><span class="tkr-i">Strawberry Rose</span><span class="tkr-s"> ★ </span><span class="tkr-i">Made with Soul</span><span class="tkr-s"> ★ </span>
+  <span class="tkr-i">Rooh Bakes</span><span class="tkr-s"> ★ </span><span class="tkr-i">Dark Chocolate Sea Salt</span><span class="tkr-s"> ★ </span><span class="tkr-i">Brown Butter Vanilla</span><span class="tkr-s"> ★ </span><span class="tkr-i">Pistachio Cardamom</span><span class="tkr-s"> ★ </span><span class="tkr-i">Strawberry Rose</span><span class="tkr-s"> ★ </span><span class="tkr-i">Made with Soul</span><span class="tkr-s"> ★ </span>
+</div></div>
+
+<section class="menu" id="menu">
+  <div class="menu-top r">
+    <div class="menu-h">The<br><span>menu.</span></div>
+    <div class="menu-note"><p>All cookies baked fresh to order.<br><strong>Min. 6 cookies · 48hr notice</strong></p></div>
+  </div>
+  <div class="menu-items">
+    <div class="mi r"><div class="mi-num">01</div><span class="mi-icon">🍫</span><div class="mi-center"><div class="mi-name">Dark Chocolate Sea Salt</div><div class="mi-desc">Fudgy, 70% dark chocolate, Maldon sea salt finish</div></div><div class="mi-price">$4+</div></div>
+    <div class="mi r"><div class="mi-num">02</div><span class="mi-icon">🧈</span><div class="mi-center"><div class="mi-name">Brown Butter Vanilla Bean</div><div class="mi-desc">Nutty browned butter, pure vanilla, golden crisp edges</div></div><div class="mi-price">$3.50+</div></div>
+    <div class="mi r"><div class="mi-num">03</div><span class="mi-icon">🌹</span><div class="mi-center"><div class="mi-name">Strawberry Rose Shortbread</div><div class="mi-desc">Buttery shortbread, dried strawberry, rose water</div></div><div class="mi-price">$3.50+</div></div>
+    <div class="mi r"><div class="mi-num">04</div><span class="mi-icon">🌿</span><div class="mi-center"><div class="mi-name">Pistachio Cardamom</div><div class="mi-desc">Ground pistachios, warm cardamom, honey</div></div><div class="mi-price">$4.50+</div></div>
+    <div class="mi r"><div class="mi-num">05</div><span class="mi-icon">🥜</span><div class="mi-center"><div class="mi-name">Tahini Chocolate Chip</div><div class="mi-desc">Silky tahini, milk chocolate pools, complex depth</div></div><div class="mi-price">$4+</div></div>
+  </div>
+  <div class="menu-custom r">
+    <div><div class="mc-text">Custom orders & gift boxes</div><div class="mc-sub">Weddings · Corporate · Birthdays · Special occasions</div></div>
+    <a href="#order" class="btn-dark">Get in touch →</a>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="ab-left r">
+      <div class="ab-tag">Our story</div>
+      <h2 class="ab-title">Baked with<br><em>soul.</em><br>Always.</h2>
+      <p class="ab-text">Rooh means "soul" — and every single cookie proves it. This started as weekend baking for family. It grew into something bigger because people could taste the difference. One kitchen. One baker. Zero shortcuts.</p>
+      <p class="ab-text">No preservatives, no mass production. Just real ingredients, handled with obsessive care, in small batches.</p>
+      <div class="ab-stats">
+        <div class="ab-stat"><span class="ab-stat-n">100%</span><span class="ab-stat-l">From scratch</span></div>
+        <div class="ab-stat"><span class="ab-stat-n">48h</span><span class="ab-stat-l">Fresh to order</span></div>
+        <div class="ab-stat"><span class="ab-stat-n">∞</span><span class="ab-stat-l">Made with love</span></div>
+      </div>
+    </div>
+    <div class="ab-right r2">
+      <div class="ab-card"><span class="ab-card-icon">🍪</span><div class="ab-card-text">"Every cookie is a quiet act of love — made by hand, with intention."</div></div>
+      <div class="ab-card accent"><span class="ab-card-icon">✨</span><div class="ab-card-text">"Food made with care tastes different. Always has. Always will."</div></div>
+      <div class="ab-card"><span class="ab-card-icon">🌹</span><div class="ab-card-text">"From a family kitchen to yours — nothing has changed but the scale."</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="order" id="order">
+  <div class="r">
+    <div class="ord-tag">Place an order</div>
+    <h2 class="ord-title">Let's bake<br>something <em>special.</em></h2>
+    <p class="ord-body">Fill out the form. We'll confirm within 24 hours, talk through your order, and arrange fresh pickup or delivery.</p>
+    <div class="ord-rules">
+      <div class="ord-rule"><span class="dot">★</span><span>Minimum 6 cookies per order</span></div>
+      <div class="ord-rule"><span class="dot">★</span><span>48 hours notice for standard orders</span></div>
+      <div class="ord-rule"><span class="dot">★</span><span>5+ days for custom & gift boxes</span></div>
+      <div class="ord-rule"><span class="dot">★</span><span>Pickup available · Local delivery select days</span></div>
+    </div>
+  </div>
+  <form class="retro r2" id="of3">
+    <div class="rr"><div><label class="rl">Your name</label><input class="ri" type="text" placeholder="Your name" required></div><div><label class="rl">Email</label><input class="ri" type="email" placeholder="your@email.com" required></div></div>
+    <div><label class="rl">Cookie selection</label><select class="rs"><option value="">Choose a cookie...</option><option>Dark Chocolate Sea Salt</option><option>Brown Butter Vanilla Bean</option><option>Strawberry Rose Shortbread</option><option>Pistachio Cardamom</option><option>Tahini Chocolate Chip</option><option>Custom / Gift Box</option><option>Mix & Match</option></select></div>
+    <div class="rr"><div><label class="rl">Quantity</label><input class="ri" type="number" placeholder="Min. 6" min="6"></div><div><label class="rl">Date needed</label><input class="ri" type="date"></div></div>
+    <div><label class="rl">Notes & special requests</label><textarea class="rta" placeholder="Allergies, flavors, gift messages, delivery..."></textarea></div>
+    <button type="submit" class="rsub" id="sb3">Send order request →</button>
+  </form>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="fl">© 2026 Rooh Bakes · All rights reserved</div>
+    <div class="fc"><img src="data:image/png;base64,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" alt="Rooh Bakes"><span class="fc-name">Rooh Bakes</span></div>
+    <ul class="fr-links"><li><a href="#menu">Menu</a></li><li><a href="#about">About</a></li><li><a href="#order">Order</a></li></ul>
+  </div>
+</footer>
+
+<script>
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");obs.unobserve(e.target)}},{threshold:0.1}));
+document.querySelectorAll(".r,.r2").forEach(el=>obs.observe(el));
+document.getElementById("of3").addEventListener("submit",function(e){e.preventDefault();const b=document.getElementById("sb3");b.textContent="Order received — we'll be in touch soon ★";b.style.background="var(--rose2)";b.disabled=true});
+</script>
+</body></html>
